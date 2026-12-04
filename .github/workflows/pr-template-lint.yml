@@ -1,0 +1,19 @@
+# Shared PR-template lint. The checker lives in fleet-skills (pr-template-lint 0.1.0).
+# Pin moves with a reviewed PR. Not a required branch-protection check unless Mike adds it.
+# fleet-skills is private: its Actions access setting allows the owner's repositories (set 2026-11-19).
+name: pr-template-lint
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions:
+  contents: read
+concurrency:
+  group: pr-template-lint-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  template:
+    name: template
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: TheMikeFactoryMustGrow/fleet-skills/skills/pr-template-lint/action@7a2b25f7035020f5416cb1ab5cc624c52ac98e5d # pr-template-lint 0.1.0
